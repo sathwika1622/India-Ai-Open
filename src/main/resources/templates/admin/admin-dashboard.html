@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Admin Dashboard')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div id="adminAlert" class="mb-3"></div>
+      <div id="kbAdminKpis" class="kb-kpi-grid mb-4">
+        <div class="kb-empty"><span class="kb-spinner me-2"></span>Loading metrics...</div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="kb-card h-100">
+            <h6 class="fw-bold mb-3">Platform Activity</h6>
+            <div id="kbAnalyticsBars"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="kb-card h-100">
+            <h6 class="fw-bold mb-3">Quick Actions</h6>
+            <div class="d-grid gap-2">
+              <a th:href="@{/admin/matches}" class="btn kb-btn-primary text-start"><i class="bi bi-plus-circle me-2"></i>Create / Manage Matches</a>
+              <a th:href="@{/admin/simulator}" class="btn kb-btn-outline text-start"><i class="bi bi-cpu me-2"></i>Control Demo Simulator</a>
+              <a th:href="@{/admin/chat}" class="btn kb-btn-outline text-start"><i class="bi bi-shield-exclamation me-2"></i>Monitor Live Chat</a>
+              <a th:href="@{/admin/users}" class="btn kb-btn-outline text-start"><i class="bi bi-person-gear me-2"></i>Manage Users &amp; Roles</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

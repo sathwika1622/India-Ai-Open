@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar" id="kbSidebar" class="kb-sidebar">
+  <a th:href="${role == 'ADMIN' ? '/admin/dashboard' : '/user/dashboard'}" class="kb-brand">
+    <img th:src="@{/images/logo.svg}" alt="Krikbuzz Live"/>
+    <span>Krikbuzz <span>Live</span></span>
+  </a>
+
+  <!-- Fan Navigation -->
+  <nav th:if="${role == 'FAN'}" class="flex-grow-1">
+    <div class="text-uppercase text-secondary px-2 mb-2" style="font-size:0.7rem;letter-spacing:0.06em;">Fan Centre</div>
+    <a th:href="@{/user/dashboard}" class="kb-nav-link" th:classappend="${activePage == 'dashboard'} ? 'active'">
+      <i class="bi bi-grid-1x2-fill"></i> Dashboard
+    </a>
+    <a th:href="@{/user/live-match}" class="kb-nav-link" th:classappend="${activePage == 'live-match'} ? 'active'">
+      <i class="bi bi-broadcast"></i> Live Match
+    </a>
+    <a th:href="@{/user/commentary}" class="kb-nav-link" th:classappend="${activePage == 'commentary'} ? 'active'">
+      <i class="bi bi-mic-fill"></i> Ball Commentary
+    </a>
+    <a th:href="@{/user/predictions}" class="kb-nav-link" th:classappend="${activePage == 'predictions'} ? 'active'">
+      <i class="bi bi-bullseye"></i> Predictions
+    </a>
+    <a th:href="@{/user/leaderboard}" class="kb-nav-link" th:classappend="${activePage == 'leaderboard'} ? 'active'">
+      <i class="bi bi-trophy-fill"></i> Leaderboard
+    </a>
+    <a th:href="@{/user/chat}" class="kb-nav-link" th:classappend="${activePage == 'chat'} ? 'active'">
+      <i class="bi bi-chat-dots-fill"></i> Fan Chat
+    </a>
+    <a th:href="@{/user/ask-match}" class="kb-nav-link" th:classappend="${activePage == 'ask-match'} ? 'active'">
+      <i class="bi bi-stars"></i> Ask the Match
+    </a>
+    <a th:href="@{/user/history}" class="kb-nav-link" th:classappend="${activePage == 'history'} ? 'active'">
+      <i class="bi bi-clock-history"></i> Match History
+    </a>
+    <a th:href="@{/user/profile}" class="kb-nav-link" th:classappend="${activePage == 'profile'} ? 'active'">
+      <i class="bi bi-person-circle"></i> My Profile
+    </a>
+  </nav>
+
+  <!-- Admin Navigation -->
+  <nav th:if="${role == 'ADMIN'}" class="flex-grow-1">
+    <div class="text-uppercase text-secondary px-2 mb-2" style="font-size:0.7rem;letter-spacing:0.06em;">Administration</div>
+    <a th:href="@{/admin/dashboard}" class="kb-nav-link" th:classappend="${activePage == 'dashboard'} ? 'active'">
+      <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+    <a th:href="@{/admin/matches}" class="kb-nav-link" th:classappend="${activePage == 'matches'} ? 'active'">
+      <i class="bi bi-trophy"></i> Matches
+    </a>
+    <a th:href="@{/admin/teams}" class="kb-nav-link" th:classappend="${activePage == 'teams'} ? 'active'">
+      <i class="bi bi-shield-fill"></i> Teams
+    </a>
+    <a th:href="@{/admin/players}" class="kb-nav-link" th:classappend="${activePage == 'players'} ? 'active'">
+      <i class="bi bi-people-fill"></i> Players
+    </a>
+    <a th:href="@{/admin/simulator}" class="kb-nav-link" th:classappend="${activePage == 'simulator'} ? 'active'">
+      <i class="bi bi-cpu-fill"></i> Simulator Control
+    </a>
+    <a th:href="@{/admin/users}" class="kb-nav-link" th:classappend="${activePage == 'users'} ? 'active'">
+      <i class="bi bi-person-gear"></i> Users
+    </a>
+    <a th:href="@{/admin/chat}" class="kb-nav-link" th:classappend="${activePage == 'chat'} ? 'active'">
+      <i class="bi bi-shield-exclamation"></i> Chat Monitoring
+    </a>
+    <a th:href="@{/admin/predictions}" class="kb-nav-link" th:classappend="${activePage == 'predictions'} ? 'active'">
+      <i class="bi bi-bar-chart-steps"></i> Predictions
+    </a>
+    <a th:href="@{/admin/analytics}" class="kb-nav-link" th:classappend="${activePage == 'analytics'} ? 'active'">
+      <i class="bi bi-graph-up-arrow"></i> Analytics
+    </a>
+    <a th:href="@{/admin/profile}" class="kb-nav-link" th:classappend="${activePage == 'profile'} ? 'active'">
+      <i class="bi bi-person-badge"></i> Admin Profile
+    </a>
+    <hr class="border-secondary opacity-25 my-2"/>
+    <a th:href="@{/user/live-match}" class="kb-nav-link">
+      <i class="bi bi-box-arrow-up-right"></i> View Fan Live Match
+    </a>
+  </nav>
+
+  <div class="pt-3 border-top border-secondary border-opacity-25">
+    <a th:href="@{/logout}" onclick="kbClearToken()" class="kb-nav-link text-danger">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+  </div>
+</aside>
+</body>
+</html>

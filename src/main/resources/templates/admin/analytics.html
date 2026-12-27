@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Platform Analytics')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div id="adminAlert" class="mb-3"></div>
+      <div id="kbAdminKpis" class="kb-kpi-grid mb-4"></div>
+      <div class="kb-card">
+        <h6 class="fw-bold mb-3">Usage Breakdown</h6>
+        <div id="kbAnalyticsBars"></div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

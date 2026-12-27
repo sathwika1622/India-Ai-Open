@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Live Fan Chat')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main id="kbChatRoot" class="kb-content" th:attr="data-match-id=${matchId}">
+      <div class="kb-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0">Live Fan Chat</h5>
+          <span class="kb-badge-muted">AI Moderated &bull; Max 5 msgs / 10s</span>
+        </div>
+        <div id="kbChatMessages" class="kb-chat-box mb-3">
+          <div class="kb-empty"><span class="kb-spinner me-2"></span>Loading chat...</div>
+        </div>
+        <div id="chatAlert" class="mb-2"></div>
+        <form id="kbChatForm" class="d-flex gap-2">
+          <input id="kbChatInput" type="text" maxlength="400" class="form-control" placeholder="Cheer for your team..." required/>
+          <button type="submit" class="btn kb-btn-primary px-4">Send</button>
+        </form>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/chat.js}"></script>
+</body>
+</html>

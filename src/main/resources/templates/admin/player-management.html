@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Player Management')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div id="adminAlert" class="mb-3"></div>
+      <div class="kb-card mb-4">
+        <h6 class="fw-bold mb-3">Add Player</h6>
+        <form id="adminCreatePlayerForm" class="row g-2">
+          <div class="col-md-3"><input id="pName" class="form-control" placeholder="Player Name" required/></div>
+          <div class="col-md-2"><input id="pTeam" class="form-control" placeholder="Team" required/></div>
+          <div class="col-md-2"><select id="pRole" class="form-select"><option>Batter</option><option>Bowler</option><option>All-Rounder</option><option>Wicket-Keeper</option></select></div>
+          <div class="col-md-3"><input id="pBat" class="form-control" placeholder="Batting Style"/></div>
+          <div class="col-md-1"><input id="pJersey" type="number" class="form-control" placeholder="#"/></div>
+          <div class="col-md-1"><button type="submit" class="btn kb-btn-primary w-100">Add</button></div>
+        </form>
+      </div>
+      <div class="kb-card">
+        <h6 class="fw-bold mb-3">Player Roster</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Name</th><th>Team</th><th>Role</th><th>Batting Style</th><th>Jersey</th><th>Action</th></tr></thead>
+            <tbody id="adminPlayersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

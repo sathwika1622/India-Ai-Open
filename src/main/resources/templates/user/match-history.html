@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Match History')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div class="kb-card">
+        <h5 class="fw-bold mb-3">Match History &amp; Fixtures</h5>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Match</th><th>Format</th><th>Venue</th><th>Status</th><th>Score</th><th></th></tr></thead>
+            <tbody id="kbHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/user.js}"></script>
+</body>
+</html>

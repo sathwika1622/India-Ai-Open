@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Over Predictions')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main id="kbPredictionsRoot" class="kb-content" th:attr="data-match-id=${matchId}">
+      <div id="predAlert" class="mb-3"></div>
+      <div class="kb-card mb-4">
+        <h5 class="fw-bold mb-1">Predict Runs in Next Over</h5>
+        <p id="predOpenInfo" class="small text-secondary mb-3">Exact bucket: <strong>+10 pts</strong> &bull; Adjacent bucket: <strong>+3 pts</strong> &bull; Otherwise: 0 pts</p>
+        <form id="kbPredictionForm">
+          <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+              <label class="form-label small text-secondary" for="predInnings">Innings</label>
+              <input id="predInnings" type="number" min="1" max="2" class="form-control" value="1" required/>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small text-secondary" for="predOver">Over Number</label>
+              <input id="predOver" type="number" min="1" max="50" class="form-control" value="1" required/>
+            </div>
+          </div>
+          <label class="form-label small text-secondary">Select Run Bucket</label>
+          <div class="row g-2 mb-3">
+            <div class="col-4"><button type="button" class="kb-bucket-btn" data-bucket="0-5">0-5 Runs</button></div>
+            <div class="col-4"><button type="button" class="kb-bucket-btn active" data-bucket="6-10">6-10 Runs</button></div>
+            <div class="col-4"><button type="button" class="kb-bucket-btn" data-bucket="11+">11+ Runs</button></div>
+          </div>
+          <button type="submit" class="btn kb-btn-primary">Lock In Prediction</button>
+        </form>
+      </div>
+
+      <div class="kb-card">
+        <h6 class="fw-bold mb-3">My Predictions</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Innings</th><th>Over</th><th>Bucket</th><th>Actual Runs</th><th>Points</th><th>Status</th></tr></thead>
+            <tbody id="predTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/predictions.js}"></script>
+</body>
+</html>

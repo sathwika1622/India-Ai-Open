@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Ask the Match AI')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main id="kbAskRoot" class="kb-content" th:attr="data-match-id=${matchId}">
+      <div class="kb-card mb-3">
+        <h5 class="fw-bold mb-1"><i class="bi bi-stars text-success me-2"></i>Ask the Match</h5>
+        <p class="small text-secondary mb-3">Answers are strictly grounded in live MySQL match statistics — no invented numbers.</p>
+        <div id="askAlert" class="mb-2"></div>
+        <form id="kbAskForm" class="d-flex gap-2 mb-3">
+          <input id="kbAskInput" type="text" class="form-control" placeholder="e.g., Who is the top scorer so far?" required/>
+          <button type="submit" class="btn kb-btn-primary px-4">Ask</button>
+        </form>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm kb-btn-outline kb-quick-q" data-q="What is the current score?">Current score?</button>
+          <button type="button" class="btn btn-sm kb-btn-outline kb-quick-q" data-q="Who is the top scorer?">Top scorer?</button>
+          <button type="button" class="btn btn-sm kb-btn-outline kb-quick-q" data-q="Who is the top bowler?">Top bowler?</button>
+          <button type="button" class="btn btn-sm kb-btn-outline kb-quick-q" data-q="What is the run rate?">Run rate?</button>
+          <button type="button" class="btn btn-sm kb-btn-outline kb-quick-q" data-q="How many sixes and fours?">Boundaries?</button>
+          <button type="button" class="btn btn-sm kb-btn-outline kb-quick-q" data-q="How many extras?">Extras?</button>
+        </div>
+      </div>
+      <div id="kbAskHistory">
+        <div class="kb-empty">Ask a question above to query live match data.</div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/ask-match.js}"></script>
+</body>
+</html>

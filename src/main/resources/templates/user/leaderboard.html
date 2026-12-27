@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Prediction Leaderboard')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main id="kbLeaderboardRoot" class="kb-content" th:attr="data-match-id=${matchId}">
+      <div id="leaderboardAlert" class="mb-3"></div>
+      <div class="kb-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0"><i class="bi bi-trophy-fill text-warning me-2"></i>Prediction Leaderboard</h5>
+          <span class="kb-badge-live">Auto-updates on every over</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Rank</th><th>Fan</th><th>Points</th><th>Exact (+10)</th><th>Adjacent (+3)</th><th>Predictions</th></tr></thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/leaderboard.js}"></script>
+</body>
+</html>

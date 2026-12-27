@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('My Profile')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="kb-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Profile Details</h5>
+              <span id="profRole" class="kb-badge-live">FAN</span>
+            </div>
+            <div id="kbProfileAlert" class="mb-3"></div>
+            <form id="kbProfileForm">
+              <div class="mb-3">
+                <label class="form-label small text-secondary" for="profName">Display Name</label>
+                <input id="profName" type="text" class="form-control" required/>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small text-secondary" for="profEmail">Email (read-only)</label>
+                <input id="profEmail" type="email" class="form-control" readonly/>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small text-secondary" for="profTeam">Favorite Team</label>
+                <input id="profTeam" type="text" class="form-control"/>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small text-secondary" for="profBio">Bio</label>
+                <textarea id="profBio" rows="3" class="form-control"></textarea>
+              </div>
+              <button type="submit" class="btn kb-btn-primary">Save Changes</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="kb-card">
+            <h6 class="fw-bold mb-3">Prediction Stats</h6>
+            <div class="mb-3"><div class="kb-stat-label">Points</div><div id="profPoints" class="kb-stat-value text-success">0</div></div>
+            <div class="mb-3"><div class="kb-stat-label">Predictions Made</div><div id="profPreds" class="kb-stat-value">0</div></div>
+            <div><div class="kb-stat-label">Exact Hits</div><div id="profExact" class="kb-stat-value">0</div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/user.js}"></script>
+</body>
+</html>

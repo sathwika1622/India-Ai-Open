@@ -1,0 +1,32 @@
+.kb-admin-accent {
+  border-left: 3px solid var(--kb-green);
+}
+
+.kb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 1rem;
+}
+
+.kb-admin-badge {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.kb-bar-track {
+  background: #1e293b;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+.kb-bar-fill {
+  background: linear-gradient(90deg, var(--kb-green), #34d399);
+  height: 100%;
+  border-radius: 999px;
+}

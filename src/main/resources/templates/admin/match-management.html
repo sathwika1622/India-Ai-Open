@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Match Management')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div id="adminAlert" class="mb-3"></div>
+      <div class="kb-card mb-4">
+        <h6 class="fw-bold mb-3">Create New Match</h6>
+        <form id="adminCreateMatchForm" class="row g-2">
+          <div class="col-md-2"><input id="mId" class="form-control" placeholder="match-id" required/></div>
+          <div class="col-md-2"><input id="mTeamA" class="form-control" placeholder="Team A" required/></div>
+          <div class="col-md-2"><input id="mTeamB" class="form-control" placeholder="Team B" required/></div>
+          <div class="col-md-3"><input id="mVenue" class="form-control" placeholder="Venue" required/></div>
+          <div class="col-md-1"><select id="mFormat" class="form-select"><option>T20</option><option>ODI</option></select></div>
+          <div class="col-md-1"><input id="mOvers" type="number" class="form-control" value="20" min="1" max="50"/></div>
+          <div class="col-md-1"><button type="submit" class="btn kb-btn-primary w-100">Add</button></div>
+        </form>
+      </div>
+      <div class="kb-card">
+        <h6 class="fw-bold mb-3">All Matches</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>ID</th><th>Match</th><th>Venue</th><th>Status</th><th>Score</th><th>Actions</th></tr></thead>
+            <tbody id="adminMatchesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

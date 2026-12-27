@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Team Management')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div id="adminAlert" class="mb-3"></div>
+      <div class="kb-card mb-4">
+        <h6 class="fw-bold mb-3">Add Team</h6>
+        <form id="adminCreateTeamForm" class="row g-2">
+          <div class="col-md-3"><input id="tName" class="form-control" placeholder="Team Name" required/></div>
+          <div class="col-md-2"><input id="tCode" class="form-control" placeholder="Code (e.g. NZ)" maxlength="10" required/></div>
+          <div class="col-md-3"><input id="tCountry" class="form-control" placeholder="Country"/></div>
+          <div class="col-md-3"><input id="tCoach" class="form-control" placeholder="Coach"/></div>
+          <div class="col-md-1"><button type="submit" class="btn kb-btn-primary w-100">Add</button></div>
+        </form>
+      </div>
+      <div class="kb-card">
+        <h6 class="fw-bold mb-3">Registered Teams</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Name</th><th>Code</th><th>Country</th><th>Coach</th><th>Action</th></tr></thead>
+            <tbody id="adminTeamsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

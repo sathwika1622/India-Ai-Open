@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Live Match Centre')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main id="kbLiveRoot" class="kb-content" th:attr="data-match-id=${matchId}" data-mode="live">
+      <div id="liveAlert" class="mb-3"></div>
+      <div class="kb-score-hero mb-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="kb-badge-live"><span class="kb-live-dot me-1"></span>LIVE</span>
+              <span id="liveInnings" class="kb-badge-muted">Innings 1</span>
+            </div>
+            <h3 id="liveMatchTitle" class="fw-bold mb-1">Loading match...</h3>
+            <div id="liveMatchMeta" class="small text-secondary"></div>
+          </div>
+          <div class="text-md-end">
+            <div class="small text-secondary"><span id="liveBattingTeam">—</span> vs <span id="liveBowlingTeam">—</span></div>
+            <div id="liveScore" class="kb-score-big">0/0</div>
+            <div class="d-flex gap-3 justify-content-md-end small text-secondary">
+              <span>Overs: <strong id="liveOvers" class="text-light">0.0</strong></span>
+              <span>RR: <strong id="liveRR" class="text-success">0.00</strong></span>
+              <span>Extras: <strong id="liveExtras" class="text-light">0</strong></span>
+              <span id="liveTargetWrap" class="d-none">Target: <strong id="liveTarget" class="text-warning">—</strong></span>
+            </div>
+          </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-3"/>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div class="small text-uppercase text-secondary fw-semibold">Recent Balls</div>
+          <div id="liveRecentBalls" class="kb-over-strip"></div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+          <div class="kb-card h-100">
+            <h6 class="fw-bold mb-3">Batting</h6>
+            <div class="table-responsive">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead>
+                <tbody id="liveBattersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="kb-card h-100">
+            <h6 class="fw-bold mb-3">Bowling</h6>
+            <div class="table-responsive">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Econ</th></tr></thead>
+                <tbody id="liveBowlersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kb-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0">Live Ball-by-Ball Commentary</h6>
+          <a th:href="@{/user/commentary(matchId=${matchId})}" class="small">Full commentary &rarr;</a>
+        </div>
+        <div id="liveCommentaryList"></div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/live-match.js}"></script>
+</body>
+</html>

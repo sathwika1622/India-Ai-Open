@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Fan Dashboard')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main class="kb-content">
+      <div th:if="${param.denied}" class="alert alert-warning py-2 small mb-3">
+        Admin access is restricted to administrators. You have been redirected to your Fan Dashboard.
+      </div>
+      <div id="kbUserStats" class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="kb-card"><div class="kb-stat-label">Total Points</div><div id="statPoints" class="kb-stat-value text-success">0</div></div></div>
+        <div class="col-6 col-md-3"><div class="kb-card"><div class="kb-stat-label">Predictions</div><div id="statPredictions" class="kb-stat-value">0</div></div></div>
+        <div class="col-6 col-md-3"><div class="kb-card"><div class="kb-stat-label">Exact Hits (+10)</div><div id="statExact" class="kb-stat-value">0</div></div></div>
+        <div class="col-6 col-md-3"><div class="kb-card"><div class="kb-stat-label">Overs Scored</div><div id="statScored" class="kb-stat-value">0</div></div></div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Live &amp; Upcoming Matches</h5>
+        <a th:href="@{/user/live-match(matchId='demo')}" class="btn btn-sm kb-btn-outline">Open Demo Match</a>
+      </div>
+      <div id="kbMatchesList" class="row g-3">
+        <div class="col-12"><div class="kb-empty"><span class="kb-spinner me-2"></span>Loading matches...</div></div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/user.js}"></script>
+</body>
+</html>

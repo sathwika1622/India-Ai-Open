@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: head('Ball-by-Ball Commentary')}"></head>
+<body>
+<div class="kb-layout">
+  <aside th:replace="~{common/navigation :: sidebar}"></aside>
+  <div class="kb-main">
+    <header th:replace="~{common/header :: topbar}"></header>
+    <main id="kbLiveRoot" class="kb-content" th:attr="data-match-id=${matchId}" data-mode="commentary">
+      <div id="liveAlert" class="mb-3"></div>
+      <div class="kb-card mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h5 id="liveMatchTitle" class="fw-bold mb-0">Live Commentary</h5>
+          <div id="liveMatchMeta" class="small text-secondary"></div>
+        </div>
+        <div class="text-end">
+          <span id="liveScore" class="fs-4 fw-bold text-success me-2">0/0</span>
+          <span id="liveOvers" class="kb-badge-muted">0.0 ov</span>
+        </div>
+      </div>
+      <div class="kb-card">
+        <div id="liveCommentaryList"><div class="kb-empty"><span class="kb-spinner me-2"></span>Loading commentary...</div></div>
+      </div>
+    </main>
+    <footer th:replace="~{common/footer :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{common/footer :: scripts}"></div>
+<script th:src="@{/js/live-match.js}"></script>
+</body>
+</html>
